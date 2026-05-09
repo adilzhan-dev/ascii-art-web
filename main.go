@@ -1,8 +1,8 @@
 package main
 
 import (
-	"net/http"
 	"html/template"
+	"net/http"
 	"os"
 	"strings"
 )
@@ -23,6 +23,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 		return
 	}
+
 	tmpl.Execute(w, nil)
 }
 
@@ -58,7 +59,6 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, data)
 }
 
-
 func loadBanner(fileName string) (map[rune][]string, error) {
 	data, err := os.ReadFile(fileName)
 	if err != nil {
@@ -67,7 +67,7 @@ func loadBanner(fileName string) (map[rune][]string, error) {
 
 	lines := strings.Split(string(data), "\n")
 	for i, line := range lines {
-	    lines[i] = strings.TrimRight(line, "\r")
+		lines[i] = strings.TrimRight(line, "\r")
 	}
 
 	result := make(map[rune][]string)
@@ -77,17 +77,18 @@ func loadBanner(fileName string) (map[rune][]string, error) {
 		start := i*9 + 1
 		result[r] = lines[start : start+8]
 	}
-	
+
 	return result, nil
 }
 
 func printAscii(text string, banner map[rune][]string) string {
 	lines := strings.Split(text, "\n")
 	for i, line := range lines {
-    	lines[i] = strings.TrimRight(line, "\r")
+		lines[i] = strings.TrimRight(line, "\r")
 	}
-	
+
 	var sb strings.Builder
+
 	for _, line := range lines {
 		for row := 0; row < 8; row++ {
 			for _, ch := range line {
@@ -96,5 +97,6 @@ func printAscii(text string, banner map[rune][]string) string {
 			sb.WriteString("\n")
 		}
 	}
+
 	return sb.String()
 }
