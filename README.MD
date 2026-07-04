@@ -56,7 +56,7 @@ Educational project built as part of the Tomorrow School (Astana Hub) curriculum
 
 ## 👤 Authors
 
-- Adilzhan Kusherbay ([@akusherb](https://github.com/adilzhan-dev))
+- Adilzhan Kusherbay ([@adilzhan-dev](https://github.com/adilzhan-dev))
 
 ## 📄 License
 
